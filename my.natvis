@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+
+  <Type Name="GameEntity">
+    <DisplayString>Entity {name,s}</DisplayString>
+  </Type>
+
+  <Type Name="RenderParams">
+    <DisplayString>render:{game.entities[gameIndex]}</DisplayString>
+    <Expand>
+      <ExpandedItem>this,!</ExpandedItem>
+      <Item Name="[entity]">game.entities[gameIndex]</Item>
+    </Expand>
+  </Type>
+
+</AutoVisualizer>

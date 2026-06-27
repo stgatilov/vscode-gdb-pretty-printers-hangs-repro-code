@@ -5,24 +5,29 @@ struct RenderParams {
     int gameIndex;
 };
 
+struct Game;
+
 struct GameEntity {
     char name[64];
     int index;
     RenderParams renderParams;
     GameEntity *next, *prev;
+    Game *game;
 };
 
+static const int N = 1000;
 struct Game {
-    GameEntity *entities[1024];
+    GameEntity *entities[N];
 };
-Game game;
 
 void badfunc(GameEntity *entity) {
+    GameEntity *temp = entity;
     entity->renderParams.color[2] += 1e-3f;
+    temp->renderParams.color[3] -= 1e-3f;
 }
 
 int main() {
-    const int N = 1000;
+    Game game;
     for (int i = 0; i < N; i++) {
         GameEntity *gent = game.entities[i] = new GameEntity();
         RenderParams params = {};
@@ -33,6 +38,7 @@ int main() {
         gent->index = i;
         sprintf(gent->name, "my_entity_%d", i);
         gent->renderParams = params;
+        gent->game = &game;
     }
     for (int i = 0; i < N; i++) {
         GameEntity *l = game.entities[i];

@@ -11,7 +11,7 @@ class GameEntityPrinter:
     
     def children(self):
         #print('GameEntityPrinter.children')
-        for key in ['name', 'index', 'renderParams', 'prev', 'next']:
+        for key in ['name', 'index', 'renderParams', 'prev', 'next', 'game']:
             yield key, self.value[key]
 
 class RenderParamsPrinter:
